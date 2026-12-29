@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthik Danthinada | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card: #161B26;
+      --border: #2A3241;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --gold: #F59E0B;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    nav { background: rgba(11, 15, 25, 0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+    .logo { font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+    .nav-links a { margin-left: 22px; color: var(--muted); font-weight: 600; transition: 0.2s; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* Hero Section */
+    .hero { padding: 70px 0 50px; text-align: center; }
+    .badge { display: inline-block; background: rgba(6, 182, 212, 0.12); color: var(--cyan); border: 1px solid var(--cyan); padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+    .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn { padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; transition: 0.25s; }
+    .btn-primary { background: var(--gold); color: #0B0F19; }
+    .btn-primary:hover { background: #D97706; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 45px 0; }
+    .sec-title { font-size: 26px; font-weight: 800; margin-bottom: 24px; border-left: 4px solid var(--gold); padding-left: 14px; }
+
+    /* Skills Grid */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: 0.25s; }
+    .card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .card h3 { color: var(--cyan); font-size: 17px; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: #0B0F19; border: 1px solid var(--border); color: var(--text); padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+
+    /* Projects Grid */
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
+    .proj-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+    .proj-tag { color: var(--emerald); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .proj-card h3 { font-size: 20px; margin-bottom: 10px; }
+    .proj-card p { color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    .proj-links { display: flex; gap: 12px; margin-top: 14px; }
+    .proj-links a { font-size: 13.5px; font-weight: 700; color: var(--cyan); }
+    .proj-links a:hover { text-decoration: underline; }
+
+    /* Experience & Education */
+    .timeline-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    .timeline-header { display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+    .timeline-header h3 { font-size: 18px; color: var(--gold); }
+    .timeline-header span { color: var(--muted); font-size: 14px; font-weight: 600; }
+    .timeline-item ul { margin-left: 18px; color: var(--muted); font-size: 14.5px; }
+
+    /* Footer */
+    footer { text-align: center; padding: 35px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">KARTHIK.DATA</div>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="badge">OPEN TO DATA ANALYST &amp; BI ROLES • IMMEDIATE JOINER</div>
+    <h1>Hi, I'm <span>Karthik Danthinada</span></h1>
+    <p>Data Analyst &amp; B.Sc. Computer Science Graduate (8.46 CGPA) with corporate experience at Tech Mahindra. I build automated Python ETL pipelines, relational SQL models, and interactive Power BI &amp; Streamlit dashboards.</p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+      <a href="https://github.com/Karthik11-coder"  class="btn btn-outline">GitHub Profile</a>
+      <a href="https://www.linkedin.com/in/karthik-danthinada/"  class="btn btn-outline">LinkedIn Profile</a>
+    </div>
+  </header>
+
+  <section id="skills" class="container">
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="card">
+        <h3>Programming &amp; Databases</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL (MySQL)</span><span class="tag">Pandas</span>
+          <span class="tag">NumPy</span><span class="tag">Joins &amp; CTEs</span><span class="tag">Window Functions</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>BI &amp; Data Visualization</h3>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span>
+          <span class="tag">Streamlit</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Analytics &amp; Tools</h3>
+        <div class="tags">
+          <span class="tag">ETL Pipelines</span><span class="tag">EDA</span><span class="tag">Star Schema</span>
+          <span class="tag">MS Excel</span><span class="tag">Git &amp; GitHub</span><span class="tag">HTML / CSS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="projects" class="container">
+    <h2 class="sec-title">Featured Data Analytics Projects</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div>
+          <div class="proj-tag">Live 4-Track Analytics Pipeline</div>
+          <h3>Graduate Career Journey &amp; Job Readiness</h3>
+          <p>Automated live Google Sheets survey ingestion using Python ETL, engineered readiness scores, designed a 2-page DAX Power BI report (1:* skills bridge), and deployed an interactive Streamlit web app.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a href="https://karthik11-coder.github.io/Career_Readiness_Analytics_Project/" >View GitHub Code →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div>
+          <div class="proj-tag">484,500+ Records • Aviation EDA</div>
+          <h3>AirFly Insights — Airline Delay Analytics</h3>
+          <p>Audited and analyzed 484.5K+ flight records across 12 carriers to uncover peak congestion windows (16:00–21:00), delay root causes, and hub performance via Seaborn, Plotly geo-maps, and Power BI.</p>
+          <div class="tags">
+            <span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Power BI</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a href="https://karthik11-coder.github.io/AirFly_Insights_Project/" >View GitHub Code →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div>
+          <div class="proj-tag">MySQL + Python + BI Integration</div>
+          <h3>Hospitality Revenue &amp; Cancellation Analytics</h3>
+          <p>Extracted normalized MySQL booking tables into Python via SQL INNER JOINs, quantifying Realized Revenue (INR 180K) vs. Lost Revenue (INR 47.5K, 31.3% cancellation rate) across Power BI and Streamlit.</p>
+          <div class="tags">
+            <span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a href="https://karthik11-coder.github.io/Hotel_Analytics_Project/" >View GitHub Code →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div>
+          <div class="proj-tag">Real-Time Survey &amp; Viewer Behavior</div>
+          <h3>OTT &amp; Movie Watching Preferences — Live Analytics</h3>
+          <p>Built a live streaming preference tracker analyzing top OTT platforms (JioHotstar, Netflix, Prime), average weekly watch hours (6.39 hrs), favorite genres, and viewer demographics via Python and Streamlit.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a href="https://karthik11-coder.github.io/OTT-Live-Analytics-Dashboard-/" >View GitHub Code →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div>
+          <div class="proj-tag">Content Catalog &amp; Trend EDA</div>
+          <h3>Netflix Movies &amp; TV Shows Data Analysis</h3>
+          <p>Cleaned missing metadata (director, cast, country, rating), engineered added_year and added_month features, and visualized Movies vs. TV Shows growth, top producing countries, and genre trends.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+          </div>
+        </div>
+        <div class="proj-links">
+          <a href="https://karthik11-coder.github.io/Netflix_Data_Analysis/" >View GitHub Code →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="container">
+    <h2 class="sec-title">Work Experience</h2>
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <h3>Associate – Customer Support (Amazon Process) | Tech Mahindra Limited</h3>
+        <span>Apr 2026 – Oct 2026 • Visakhapatnam</span>
+      </div>
+      <ul>
+        <li>Handled high-volume Amazon customer inquiries for primary order tracking, delivery schedules, returns, and refunds while maintaining strict SLA compliance and CSAT KPIs.</li>
+        <li>Tracked recurring delivery delays and order discrepancies to identify root causes and improve daily resolution efficiency.</li>
+        <li>Collaborated with team leads to document operational trends and streamline customer support turnaround times.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education" class="container">
+    <h2 class="sec-title">Education &amp; Certifications</h2>
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <h3>B.Sc. in Computer Science — Satya Degree &amp; PG College, Vizianagaram</h3>
+        <span>2021 – 2024 • CGPA: 8.46 / 10</span>
+      </div>
+      <ul>
+        <li><strong>Certifications:</strong> Python Essentials 1 &amp; Python Essentials 2 — Cisco Networking Academy &amp; Python Institute (Nov 2026).</li>
+        <li><strong>Intermediate (MPC):</strong> MR Junior College (Autonomous), Vizianagaram (87.5%) | <strong>SSC:</strong> ZPH School, Pasupam (9.0 CGPA).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>📧 karthikdanthinada11@gmail.com &nbsp;|&nbsp; 📞 +91 9000055427 &nbsp;|&nbsp; 📍 Vizianagaram, Andhra Pradesh, India</p>
+      <p style="margin-top: 8px;">© 2026 Karthik Danthinada • Built with HTML &amp; CSS</p>
+    </div>
+  </footer>
+
+</body>
+</html>
